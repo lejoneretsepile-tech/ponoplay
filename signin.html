@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in or create an account | Pono Play</title>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d68a2e'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+  
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pono_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {  }
+    })();
+  </script>
+</head>
+
+<body class="k-auth">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div id="preloader" role="status" aria-label="Loading Pono Play">
+  <div class="k-loader-mark">
+    <span class="k-loader-ring"></span>
+    <span class="k-loader-text">PONO PLAY</span>
+  </div>
+</div>
+
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<header id="topNav" class="fixed-top">
+  <nav class="navbar navbar-expand-lg container py-0" aria-label="Main navigation">
+    <a class="k-brand" href="index.html">
+      <span class="k-brand__mark" aria-hidden="true"><img src="images/logo.png" alt=""></span>
+      Pono Play<span class="k-brand__dot">.</span>
+    </a>
+
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+            aria-controls="mainMenu" aria-expanded="false" aria-label="Open the navigation menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Discover</a></li>
+        <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+        <li class="nav-item"><a class="nav-link" href="watchlist.html">My List</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About &amp; Help</a></li>
+        <li class="nav-item ms-lg-3 my-2 my-lg-0">
+          <a class="k-nav-heart js-nav-heart" href="watchlist.html" aria-label="Open My List">
+            <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+            <span class="js-list-count is-empty">0</span>
+          </a>
+        </li>
+        <li class="nav-item ms-lg-3 my-2 my-lg-0">
+          <button class="k-theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode">
+            <i class="fa-solid fa-moon k-theme-icon--moon" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun k-theme-icon--sun" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li class="nav-item ms-lg-3 my-2 my-lg-0">
+          <a class="k-btn k-btn--primary k-btn--sm" href="signin.html" aria-current="page">
+            <i class="fa-solid fa-user"></i> Sign in
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="k-hero-mini" aria-labelledby="authHeading">
+    <div class="container">
+      <p class="k-breadcrumb"><a href="index.html">Discover</a> &nbsp;/&nbsp; Sign in</p>
+      <p class="k-eyebrow">Your account</p>
+      <h1 id="authHeading">Sign in to Pono Play</h1>
+      <p class="k-lead">
+        Pick up where you left off. If you are new here, create a display name in a few seconds.
+      </p>
+    </div>
+  </section>
+
+  <section class="k-section pt-0" aria-labelledby="formHeading">
+    <div class="container">
+      <div class="k-panel k-panel--narrow">
+
+        <h2 id="formHeading" class="sr-only">Sign in or create an account</h2>
+
+        <p class="k-note">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <span>
+            Welcome back. Sign in to pick up where you left off, or create an account
+            to keep your list in sync across your devices.
+          </span>
+        </p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Choose between signing in and signing up">
+          <button class="auth-tab on" type="button" role="tab" aria-selected="true" data-panel="signin">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign in
+          </button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-panel="signup">
+            <i class="fa-solid fa-user-plus"></i> Create account
+          </button>
+        </div>
+
+        
+        <div class="auth-panel" data-panel="signin">
+          <form id="signinForm" novalidate>
+            <div class="k-field">
+              <label for="signinEmail">Email address</label>
+              <input class="k-input" type="email" id="signinEmail" name="email"
+                     placeholder="you@example.com" autocomplete="off"
+                     required minlength="6">
+              <span class="k-field__note" data-hint="We only check the shape of the address, nothing is sent.">We only check the shape of the address, nothing is sent.</span>
+            </div>
+
+            <div class="k-field">
+              <label for="signinPass">Password</label>
+              <input class="k-input" type="password" id="signinPass" name="password"
+                     placeholder="At least 6 characters" autocomplete="off"
+                     required minlength="6">
+              <span class="k-field__note" data-hint="Minimum 6 characters. Do not use a real password here.">Minimum 6 characters. Do not use a real password here.</span>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <label class="k-check mb-0" for="signinRemember">
+                <input type="checkbox" id="signinRemember" checked>
+                <span>Keep me signed in on this device</span>
+              </label>
+              <a href="about.html#faq" style="font-size:.82rem">Need help?</a>
+            </div>
+
+            <div class="k-alert" id="signinMsg" role="status" hidden></div>
+
+            <button class="k-btn k-btn--primary w-100 justify-content-center" type="submit">
+              <i class="fa-solid fa-right-to-bracket"></i> Sign in
+            </button>
+          </form>
+        </div>
+
+        
+        <div class="auth-panel" data-panel="signup" hidden>
+          <form id="signupForm" novalidate>
+            <div class="k-field">
+              <label for="suName">Display name</label>
+              <input class="k-input" type="text" id="suName" name="displayName"
+                     placeholder="How should we greet you?" autocomplete="off"
+                     required minlength="2" maxlength="24">
+              <span class="k-field__note" data-hint="Between 2 and 24 characters.">Between 2 and 24 characters.</span>
+            </div>
+
+            <div class="k-field">
+              <label for="suEmail">Email address</label>
+              <input class="k-input" type="email" id="suEmail" name="newEmail"
+                     placeholder="you@example.com" autocomplete="off"
+                     required minlength="6">
+              <span class="k-field__note" data-hint="We only use this to sign you in.">We only use this to sign you in.</span>
+            </div>
+
+            <div class="k-field">
+              <label for="suPass">Choose a password</label>
+              <input class="k-input" type="password" id="suPass" name="newPassword"
+                     placeholder="8 characters or more" autocomplete="off"
+                     required minlength="8">
+              <div class="k-strength" aria-hidden="true">
+                <div class="k-strength__bar" id="strengthBar"></div>
+              </div>
+              <span class="k-field__note" data-hint="Minimum 8 characters, including at least one number.">Minimum 8 characters, including at least one number.</span>
+              <span class="k-field__note" id="strengthText" style="color:var(--brand)">Strength: start typing</span>
+            </div>
+
+            <div class="k-field">
+              <label for="suPass2">Confirm password</label>
+              <input class="k-input" type="password" id="suPass2" name="confirmPassword"
+                     placeholder="Type it one more time" autocomplete="off"
+                     required minlength="8">
+              <span class="k-field__note" data-hint="Both passwords have to match.">Both passwords have to match.</span>
+            </div>
+
+            <label class="k-check" for="suTerms">
+              <input type="checkbox" id="suTerms" required>
+              <span>I agree to the Pono Play Terms of Use and Privacy Policy.</span>
+            </label>
+
+            <div class="k-alert" id="signupMsg" role="status" hidden></div>
+
+            <button class="k-btn k-btn--primary w-100 justify-content-center" type="submit">
+              <i class="fa-solid fa-user-plus"></i> Create account
+            </button>
+          </form>
+        </div>
+
+        <hr style="border-color:var(--line);margin:1.8rem 0 1.2rem">
+
+        <p class="k-muted mb-0" style="font-size:.82rem">
+          <i class="fa-solid fa-shield-halved"></i>
+          We never ask for card numbers, ID numbers or any other sensitive information.
+          Questions? Visit the <a href="about.html">About &amp; Help</a> page.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="k-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="k-brand mb-3 d-inline-flex" href="index.html">
+          <span class="k-brand__mark" aria-hidden="true"><img src="images/logo.png" alt=""></span>
+          Pono Play<span class="k-brand__dot">.</span>
+        </a>
+        <p class="k-muted" style="font-size:.86rem;max-width:34ch">
+          An original streaming service for curious viewers. Our own titles are works of fiction;
+          the sample trailers are real open films, credited at the bottom of this page.
+        </p>
+        <div class="k-social">
+          <a href="#main" aria-label="Pono Play on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#main" aria-label="Pono Play on Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#main" aria-label="Pono Play on X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#main" aria-label="Pono Play on YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Discover</a></li>
+          <li><a href="browse.html">Browse catalogue</a></li>
+          <li><a href="watchlist.html">My List</a></li>
+          <li><a href="about.html">About &amp; Help</a></li>
+          <li><a href="signin.html">Sign in</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="browse.html">Films</a></li>
+          <li><a href="browse.html">Series</a></li>
+          <li><a href="browse.html">Documentaries</a></li>
+          <li><a href="browse.html">Educational</a></li>
+          <li><a href="browse.html">Animation</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h4>Get the weekly list</h4>
+        <p class="k-muted" style="font-size:.84rem">
+          Five picks, one email, no spam. Unsubscribe any time.
+        </p>
+        <form id="miniSignup" novalidate>
+          <label class="sr-only" for="miniEmail">Your email address</label>
+          <div class="k-searchbar">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <input type="email" id="miniEmail" placeholder="you@example.com" required>
+            <button class="k-btn k-btn--primary k-btn--sm" type="submit">Join</button>
+          </div>
+          <span class="k-form-msg" id="miniSignupMsg" role="status"></span>
+        </form>
+      </div>
+    </div>
+
+    <div class="k-bottom">
+      <span>&copy; <span class="js-year">2026</span> Pono Play. All rights reserved.</span>
+      <span>Trailers: Creative Commons films by the Blender Foundation. See <a href="about.html#credits">credits</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toastTray" aria-live="polite" aria-atomic="true"></div>
+
+<button id="toTop" type="button" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/movies.js"></script>
+<script src="js/app.js"></script>
+<script src="js/forms.js"></script>
+</body>
+</html>

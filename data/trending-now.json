@@ -1,0 +1,15 @@
+{
+  "generated": "2026-10-26T09:00:00Z",
+  "region": "Global",
+  "note": "Weekly popularity snapshot. Fetched by the home page with the Fetch API.",
+  "chart": [
+    { "rank": 1, "id": "folded-time",          "score": 9840, "change": "up"  },
+    { "rank": 2, "id": "neon-horizon",         "score": 9211, "change": "same" },
+    { "rank": 3, "id": "ocean-of-light",       "score": 8760, "change": "up"  },
+    { "rank": 4, "id": "midnight-cartography", "score": 8122, "change": "down" },
+    { "rank": 5, "id": "little-comet",         "score": 7794, "change": "new" },
+    { "rank": 6, "id": "quiet-signal",         "score": 7415, "change": "down" },
+    { "rank": 7, "id": "the-kind-machine",     "score": 7008, "change": "up"  },
+    { "rank": 8, "id": "glasshouse",           "score": 6683, "change": "same" }
+  ]
+}

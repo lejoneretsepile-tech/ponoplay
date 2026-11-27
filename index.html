@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pono Play | Stream something different</title>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d68a2e'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+  
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pono_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {  }
+    })();
+  </script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+
+<div id="preloader" role="status" aria-label="Loading Pono Play">
+  <div class="k-loader-mark">
+    <span class="k-loader-ring"></span>
+    <span class="k-loader-text">PONO PLAY</span>
+  </div>
+</div>
+
+<div id="scrollProgress" aria-hidden="true"></div>
+
+
+<header id="topNav" class="fixed-top">
+  <nav class="navbar navbar-expand-lg container py-0" aria-label="Main navigation">
+    <a class="k-brand" href="index.html">
+      <span class="k-brand__mark" aria-hidden="true"><img src="images/logo.png" alt=""></span>
+      Pono Play<span class="k-brand__dot">.</span>
+    </a>
+
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+            aria-controls="mainMenu" aria-expanded="false" aria-label="Open the navigation menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Discover</a></li>
+        <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+        <li class="nav-item"><a class="nav-link" href="watchlist.html">My List</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About &amp; Help</a></li>
+        <li class="nav-item ms-lg-3 my-2 my-lg-0">
+          <a class="k-nav-heart js-nav-heart" href="watchlist.html" aria-label="Open My List">
+            <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+            <span class="js-list-count is-empty">0</span>
+          </a>
+        </li>
+        <li class="nav-item ms-lg-3 my-2 my-lg-0">
+          <button class="k-theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode">
+            <i class="fa-solid fa-moon k-theme-icon--moon" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun k-theme-icon--sun" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li class="nav-item ms-lg-3 my-2 my-lg-0">
+          <a class="k-btn k-btn--primary k-btn--sm" href="signin.html">
+            <i class="fa-solid fa-user"></i> Sign in
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  
+  <section class="hero" id="hero" aria-label="Featured title">
+    <div class="hero__bg" role="img" aria-label="Featured artwork for this week's headline title"></div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <span class="hero__scroll" aria-hidden="true">SCROLL</span>
+
+    <div class="container hero__inner">
+      <p class="k-eyebrow"><i class="fa-solid fa-star"></i> Featured this week</p>
+      <h1 class="hero__title">Neon Horizon</h1>
+      <p class="hero__meta">
+        <span>2024</span>
+        <span>Sci-Fi</span>
+        <span>2h 08m</span>
+        <span class="k-chip">16+</span>
+      </p>
+      <p class="hero__blurb">
+        A drowned city, a stolen signal, and one engineer who refuses to look away.
+      </p>
+      <div class="hero__actions">
+        <button class="k-btn k-btn--primary js-hero-play" type="button" data-open="neon-horizon">
+          <i class="fa-solid fa-play"></i> Watch now
+        </button>
+        <button class="k-btn k-btn--ghost js-hero-list" type="button" data-list="neon-horizon">
+          <i class="fa-solid fa-plus"></i> Add to My List
+        </button>
+        <a class="k-btn k-btn--ghost" href="browse.html">
+          <i class="fa-solid fa-layer-group"></i> See everything
+        </a>
+      </div>
+      <div class="hero__dots" aria-label="Featured titles"></div>
+    </div>
+  </section>
+
+  
+  <section class="k-section k-section--tight" aria-labelledby="chartHeading">
+    <div class="container">
+      <h2 id="chartHeading" class="sr-only">This week's popularity chart</h2>
+      <p id="chartStatus" class="mb-3" aria-live="polite"></p>
+      <div id="chartZone"></div>
+    </div>
+  </section>
+
+  
+  <section class="k-section pt-0" aria-labelledby="rowsHeading">
+    <div class="container">
+      <h2 id="rowsHeading" class="sr-only">Browse the Pono Play catalogue by category</h2>
+      <div id="rowZone"></div>
+    </div>
+  </section>
+
+  
+  <section class="k-section" aria-labelledby="whyHeading">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="k-eyebrow">Why people stay</p>
+        <h2 id="whyHeading">Built for the way you actually watch</h2>
+        <p class="k-lead mx-auto">Four things we cared about more than anything else while we were designing Pono Play.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <article class="k-card k-card--big reveal d-flex flex-column h-100" style="cursor:default">
+            <div class="k-card__meta p-4">
+              <i class="fa-solid fa-wand-magic-sparkles fs-4" style="color:var(--brand)"></i>
+              <h3 class="mt-3">Smart rows</h3>
+              <p class="k-card__desc">Handpicked collections, refreshed often, so there is always something worth pressing play on.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="k-card k-card--big reveal d-flex flex-column h-100" style="cursor:default">
+            <div class="k-card__meta p-4">
+              <i class="fa-solid fa-bookmark fs-4" style="color:var(--brand)"></i>
+              <h3 class="mt-3">My List that remembers</h3>
+              <p class="k-card__desc">Add a title once and it is waiting for you the next time you visit.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="k-card k-card--big reveal d-flex flex-column h-100" style="cursor:default">
+            <div class="k-card__meta p-4">
+              <i class="fa-solid fa-magnifying-glass fs-4" style="color:var(--brand)"></i>
+              <h3 class="mt-3">Search that keeps up</h3>
+              <p class="k-card__desc">Type in the browse page and the grid filters on every keystroke, across titles and descriptions.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="k-card k-card--big reveal d-flex flex-column h-100" style="cursor:default">
+            <div class="k-card__meta p-4">
+              <i class="fa-solid fa-mobile-screen fs-4" style="color:var(--brand)"></i>
+              <h3 class="mt-3">Works on anything</h3>
+              <p class="k-card__desc">Looks sharp on every screen, from a small phone right up to a wide desktop.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="k-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="k-brand mb-3 d-inline-flex" href="index.html">
+          <span class="k-brand__mark" aria-hidden="true"><img src="images/logo.png" alt=""></span>
+          Pono Play<span class="k-brand__dot">.</span>
+        </a>
+        <p class="k-muted" style="font-size:.86rem;max-width:34ch">
+          An original streaming service for curious viewers. Our own titles are works of fiction;
+          the sample trailers are real open films, credited at the bottom of this page.
+        </p>
+        <div class="k-social">
+          <a href="#main" aria-label="Pono Play on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#main" aria-label="Pono Play on Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#main" aria-label="Pono Play on X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#main" aria-label="Pono Play on YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Discover</a></li>
+          <li><a href="browse.html">Browse catalogue</a></li>
+          <li><a href="watchlist.html">My List</a></li>
+          <li><a href="about.html">About &amp; Help</a></li>
+          <li><a href="signin.html">Sign in</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="browse.html">Films</a></li>
+          <li><a href="browse.html">Series</a></li>
+          <li><a href="browse.html">Documentaries</a></li>
+          <li><a href="browse.html">Educational</a></li>
+          <li><a href="browse.html">Animation</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h4>Get the weekly list</h4>
+        <p class="k-muted" style="font-size:.84rem">
+          Five picks, one email, no spam. Unsubscribe any time.
+        </p>
+        <form id="miniSignup" novalidate>
+          <label class="sr-only" for="miniEmail">Your email address</label>
+          <div class="k-searchbar">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <input type="email" id="miniEmail" placeholder="you@example.com" required>
+            <button class="k-btn k-btn--primary k-btn--sm" type="submit">Join</button>
+          </div>
+          <span class="k-form-msg" id="miniSignupMsg" role="status"></span>
+        </form>
+      </div>
+    </div>
+
+    <div class="k-bottom">
+      <span>&copy; <span class="js-year">2026</span> Pono Play. All rights reserved.</span>
+      <span>Trailers: Creative Commons films by the Blender Foundation. See <a href="about.html#credits">credits</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toastTray" aria-live="polite" aria-atomic="true"></div>
+
+<button id="toTop" type="button" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/movies.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

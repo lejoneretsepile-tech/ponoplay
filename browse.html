@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse the catalogue | Pono Play</title>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d68a2e'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+  
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pono_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) { /* storage blocked - just keep the default look */ }
+    })();
+  </script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div id="preloader" role="status" aria-label="Loading Pono Play">
+  <div class="k-loader-mark">
+    <span class="k-loader-ring"></span>
+    <span class="k-loader-text">PONO PLAY</span>
+  </div>
+</div>
+
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<header id="topNav" class="fixed-top">
+  <nav class="navbar navbar-expand-lg container py-0" aria-label="Main navigation">
+    <a class="k-brand" href="index.html">
+      <span class="k-brand__mark" aria-hidden="true"><img src="images/logo.png" alt=""></span>
+      Pono Play<span class="k-brand__dot">.</span>
+    </a>
+
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+            aria-controls="mainMenu" aria-expanded="false" aria-label="Open the navigation menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Discover</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="browse.html">Browse</a></li>
+        <li class="nav-item"><a class="nav-link" href="watchlist.html">My List</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About &amp; Help</a></li>
+        <li class="nav-item ms-lg-3 my-2 my-lg-0">
+          <a class="k-nav-heart js-nav-heart" href="watchlist.html" aria-label="Open My List">
+            <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+            <span class="js-list-count is-empty">0</span>
+          </a>
+        </li>
+        <li class="nav-item ms-lg-3 my-2 my-lg-0">
+          <button class="k-theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode">
+            <i class="fa-solid fa-moon k-theme-icon--moon" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun k-theme-icon--sun" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li class="nav-item ms-lg-3 my-2 my-lg-0">
+          <a class="k-btn k-btn--primary k-btn--sm" href="signin.html">
+            <i class="fa-solid fa-user"></i> Sign in
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="k-hero-mini" aria-labelledby="browseHeading">
+    <div class="container">
+      <p class="k-breadcrumb"><a href="index.html">Discover</a> &nbsp;/&nbsp; Browse</p>
+      <p class="k-eyebrow">The full catalogue</p>
+      <h1 id="browseHeading">Browse everything on Pono Play</h1>
+      <p class="k-lead">
+        Sixteen titles across films, series, documentaries and short courses. Search by name or
+        description, then narrow things down with the genre, type and year filters.
+      </p>
+    </div>
+  </section>
+
+  <section class="k-section pt-0" aria-labelledby="filterHeading">
+    <div class="container">
+
+      <h2 id="filterHeading" class="sr-only">Search and filter the catalogue</h2>
+
+      <div class="k-panel mb-4">
+        <div class="row g-4 align-items-end">
+
+          <div class="col-lg-6">
+            <div class="k-field mb-lg-0">
+              <label for="searchInput">Search titles</label>
+              <div class="k-searchbar">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="searchInput" placeholder="Try &quot;ocean&quot;, &quot;city&quot; or &quot;maths&quot;&hellip;"
+                       autocomplete="off" aria-describedby="searchHelp">
+                <button class="k-btn k-btn--primary k-btn--sm" type="button" id="resetFilters">Reset</button>
+              </div>
+              <span class="k-field__note" id="searchHelp" data-hint="Searches the title and the short description.">Searches the title and the short description.</span>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="k-filter-grid">
+              <div class="k-field">
+                <label for="typeFilter">Content type</label>
+                <select class="k-select" id="typeFilter">
+                  <option value="All">All types</option>
+                  <option value="Film">Film</option>
+                  <option value="Series">Series</option>
+                  <option value="Documentary">Documentary</option>
+                  <option value="Educational">Educational</option>
+                </select>
+              </div>
+
+              <div class="k-field">
+                <label for="yearFilter">Release year</label>
+                <!-- filled in by app.js from the catalogue data -->
+                <select class="k-select" id="yearFilter">
+                  <option value="All">Any year</option>
+                </select>
+              </div>
+
+              <div class="k-field">
+                <label for="sortFilter">Sort by</label>
+                <select class="k-select" id="sortFilter">
+                  <option value="match">Best match</option>
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="az">Title A &ndash; Z</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:var(--line);margin:1.4rem 0">
+
+        <p class="k-label mb-2">Genre</p>
+        <div class="k-chips" role="group" aria-label="Filter by genre">
+          <button class="genre-chip is-on" type="button" data-genre="All">All genres</button>
+          <button class="genre-chip" type="button" data-genre="Sci-Fi">Sci-Fi</button>
+          <button class="genre-chip" type="button" data-genre="Thriller">Thriller</button>
+          <button class="genre-chip" type="button" data-genre="Mystery">Mystery</button>
+          <button class="genre-chip" type="button" data-genre="Action">Action</button>
+          <button class="genre-chip" type="button" data-genre="Drama">Drama</button>
+          <button class="genre-chip" type="button" data-genre="Comedy">Comedy</button>
+          <button class="genre-chip" type="button" data-genre="Animation">Animation</button>
+          <button class="genre-chip" type="button" data-genre="Nature">Nature</button>
+          <button class="genre-chip" type="button" data-genre="Technology">Technology</button>
+          <button class="genre-chip" type="button" data-genre="History">History</button>
+          <button class="genre-chip" type="button" data-genre="Mathematics">Mathematics</button>
+          <button class="genre-chip" type="button" data-genre="Education">Education</button>
+        </div>
+      </div>
+
+      <div class="alert k-alert k-alert--good" role="note" style="background:rgba(79,155,120,.09);border-color:rgba(111,197,155,.3);color:#9fe0c1">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Tip: the bookmark button on any card saves that title to <a href="watchlist.html">My List</a>,
+        which is remembered even after you close the browser.</span>
+      </div>
+
+      <div class="k-toolbar">
+        <p class="k-count mb-0"><span id="resultCount" aria-live="polite">16 titles</span> in the catalogue</p>
+        <p class="k-count mb-0"><i class="fa-solid fa-hand-pointer"></i> Click any card for the details and trailer</p>
+      </div>
+
+      <!-- cards are injected here by app.js -->
+      <div class="k-grid" id="catalogueGrid"></div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="k-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="k-brand mb-3 d-inline-flex" href="index.html">
+          <span class="k-brand__mark" aria-hidden="true"><img src="images/logo.png" alt=""></span>
+          Pono Play<span class="k-brand__dot">.</span>
+        </a>
+        <p class="k-muted" style="font-size:.86rem;max-width:34ch">
+          An original streaming service for curious viewers. Our own titles are works of fiction;
+          the sample trailers are real open films, credited at the bottom of this page.
+        </p>
+        <div class="k-social">
+          <a href="#main" aria-label="Pono Play on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#main" aria-label="Pono Play on Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#main" aria-label="Pono Play on X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#main" aria-label="Pono Play on YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Discover</a></li>
+          <li><a href="browse.html">Browse catalogue</a></li>
+          <li><a href="watchlist.html">My List</a></li>
+          <li><a href="about.html">About &amp; Help</a></li>
+          <li><a href="signin.html">Sign in</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="browse.html">Films</a></li>
+          <li><a href="browse.html">Series</a></li>
+          <li><a href="browse.html">Documentaries</a></li>
+          <li><a href="browse.html">Educational</a></li>
+          <li><a href="browse.html">Animation</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h4>Get the weekly list</h4>
+        <p class="k-muted" style="font-size:.84rem">
+          Five picks, one email, no spam. Unsubscribe any time.
+        </p>
+        <form id="miniSignup" novalidate>
+          <label class="sr-only" for="miniEmail">Your email address</label>
+          <div class="k-searchbar">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <input type="email" id="miniEmail" placeholder="you@example.com" required>
+            <button class="k-btn k-btn--primary k-btn--sm" type="submit">Join</button>
+          </div>
+          <span class="k-form-msg" id="miniSignupMsg" role="status"></span>
+        </form>
+      </div>
+    </div>
+
+    <div class="k-bottom">
+      <span>&copy; <span class="js-year">2026</span> Pono Play. All rights reserved.</span>
+      <span>Trailers: Creative Commons films by the Blender Foundation. See <a href="about.html#credits">credits</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toastTray" aria-live="polite" aria-atomic="true"></div>
+
+<button id="toTop" type="button" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/movies.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
